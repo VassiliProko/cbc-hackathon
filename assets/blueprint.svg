@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="892" viewBox="0 0 1160 892" role="img" aria-labelledby="sheet-title sheet-desc">
+<title id="sheet-title">CBC dual-screen terminal | orthographic blueprint</title>
+<desc id="sheet-desc">Editable hairline front, right-side and top views with provisional dimensions for an original console.</desc>
+<defs>
+	<marker id="dim-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 9 1 L 1 5 L 9 9" fill="none" stroke="#a25533" stroke-width="1.5"/></marker>
+	<marker id="dim-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#a25533" stroke-width="1.5"/></marker>
+</defs>
+<rect id="sheet-background" width="1160" height="892" fill="#fbf8f0"/>
+<text x="62" y="59" fill="#362f39" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700" text-anchor="start">CBC dual-screen terminal</text>
+<text x="63" y="86" fill="#362f39" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Orthographic concept blueprint</text>
+<text x="1096" y="64" fill="#a25533" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="end">CONCEPT A  /  01</text>
+<text x="1096" y="86" fill="#625665" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="end">mm · common scale</text>
+<line x1="62" y1="111" x2="1097" y2="111" stroke="#8f8790" stroke-width="0.55"/>
+<g id="front-elevation" transform="translate(122 167)">
+<text x="0" y="-17" fill="#362f39" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">FRONT ELEVATION</text>
+<path d="M 0 175 L 0 159 L 13 132 L 17 42 Q 19 16 33 6 Q 40 0 54 0 L 388 0 Q 419 0 425 28 L 428 129 L 440 158 L 440 175 Q 438 178 432 178 L 8 178 Q 2 178 0 175 Z" fill="none" stroke="#362f39" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 17 132 H 428 M 4 159 H 130 L 145 168 H 295 L 310 159 H 436" fill="none" stroke="#362f39" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="23" y="11" width="394" height="115" rx="12" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<g id="front-main-crt">
+<rect x="58" y="17" width="228" height="93" rx="9" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="68" y="28" width="208" height="75" rx="8" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<text x="172" y="74" fill="#625665" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="middle">CBC</text>
+</g>
+<g id="front-switch-bank">
+<circle cx="43" cy="46" r="5" fill="none" stroke="#362f39" stroke-width=".72"/>
+<path d="M 43 46 l -3 -7" fill="none" stroke="#362f39" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="67" r="5" fill="none" stroke="#362f39" stroke-width=".72"/>
+<path d="M 43 67 l -3 -7" fill="none" stroke="#362f39" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="88" r="5" fill="none" stroke="#362f39" stroke-width=".72"/>
+<path d="M 43 88 l -3 -7" fill="none" stroke="#362f39" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="front-spectrum-and-ports">
+<rect x="303" y="22" width="106" height="43" rx="7" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="318" y="53" width="4" height="4" rx="0" fill="none" stroke="#362f39" stroke-width="0.55"/>
+<rect x="325" y="50" width="4" height="7" rx="0" fill="none" stroke="#362f39" stroke-width="0.55"/>
+<rect x="332" y="52" width="4" height="5" rx="0" fill="none" stroke="#362f39" stroke-width="0.55"/>
+<rect x="339" y="46" width="4" height="11" rx="0" fill="none" stroke="#362f39" stroke-width="0.55"/>
+<rect x="346" y="41" width="4" height="16" rx="0" fill="none" stroke="#362f39" stroke-width="0.55"/>
+<rect x="353" y="36" width="4" height="21" rx="0" fill="none" stroke="#362f39" stroke-width="0.55"/>
+<rect x="360" y="42" width="4" height="15" rx="0" fill="none" stroke="#362f39" stroke-width="0.55"/>
+<rect x="367" y="47" width="4" height="10" rx="0" fill="none" stroke="#362f39" stroke-width="0.55"/>
+<rect x="374" y="50" width="4" height="7" rx="0" fill="none" stroke="#362f39" stroke-width="0.55"/>
+<rect x="381" y="46" width="4" height="11" rx="0" fill="none" stroke="#362f39" stroke-width="0.55"/>
+<rect x="388" y="51" width="4" height="6" rx="0" fill="none" stroke="#362f39" stroke-width="0.55"/>
+<rect x="303" y="76" width="106" height="28" rx="5" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="315" y="85" width="17" height="8" rx="1.3" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="347" y="86" width="10" height="6" rx="2.8" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<circle cx="385" cy="89" r="4" fill="none" stroke="#362f39" stroke-width=".72"/>
+</g>
+<g id="front-keyboard-and-encoder">
+<path d="M 25 146 H 374 M 25 151 H 374 M 27 143 H 372" fill="none" stroke="#362f39" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="383" y="134" width="18" height="13" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+</g>
+<line x1="0" y1="178" x2="0" y2="208" stroke="#8f8790" stroke-width="0.55"/>
+<line x1="440" y1="178" x2="440" y2="208" stroke="#8f8790" stroke-width="0.55"/>
+<line x1="0" y1="203" x2="440" y2="203" stroke="#a25533" stroke-width="0.7" marker-start="url(#dim-start)" marker-end="url(#dim-end)"/>
+<text x="220.0" y="197" fill="#a25533" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">440</text>
+<line x1="0" y1="0" x2="-27" y2="0" stroke="#8f8790" stroke-width="0.55"/>
+<line x1="0" y1="178" x2="-27" y2="178" stroke="#8f8790" stroke-width="0.55"/>
+<line x1="-22" y1="0" x2="-22" y2="178" stroke="#a25533" stroke-width="0.7" marker-start="url(#dim-start)" marker-end="url(#dim-end)"/>
+<text x="-30" y="93.0" fill="#a25533" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="end">178</text>
+</g>
+<g id="right-elevation" transform="translate(744 167)">
+<text x="0" y="-17" fill="#362f39" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">RIGHT ELEVATION</text>
+<path d="M 0 173 L 0 157 Q 2 151 12 148 L 136 133 L 148 126 L 194 13 Q 198 3 210 0 H 266 Q 280 0 288 14 L 300 90 V 168 Q 300 178 288 178 H 8 Q 1 178 0 173 Z" fill="none" stroke="#362f39" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 0 165 H 115 L 130 172 H 286 Q 296 172 300 165 M 148 126 L 162 127 L 207 16" fill="none" stroke="#362f39" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 17 147 L 19 141 L 33 139 L 35 145 M 44 144 L 46 138 L 60 136 L 62 142 M 70 141 L 72 135 L 86 133 L 88 139 M 96 138 L 98 132 L 112 130 L 114 136" fill="none" stroke="#362f39" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 118 136 L 120 126 L 132 124 L 137 133" fill="none" stroke="#362f39" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="right-recessed-heat-sink">
+<path d="M 211 149 L 222 127 L 284 113 L 287 148 L 216 164 Z" fill="none" stroke="#362f39" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="223" y1="130.0" x2="223" y2="157.0" stroke="#362f39" stroke-width="0.8"/>
+<line x1="230" y1="128.4" x2="230" y2="155.65" stroke="#362f39" stroke-width="0.8"/>
+<line x1="237" y1="126.8" x2="237" y2="154.3" stroke="#362f39" stroke-width="0.8"/>
+<line x1="244" y1="125.2" x2="244" y2="152.95" stroke="#362f39" stroke-width="0.8"/>
+<line x1="251" y1="123.6" x2="251" y2="151.6" stroke="#362f39" stroke-width="0.8"/>
+<line x1="258" y1="122.0" x2="258" y2="150.25" stroke="#362f39" stroke-width="0.8"/>
+<line x1="265" y1="120.4" x2="265" y2="148.9" stroke="#362f39" stroke-width="0.8"/>
+<line x1="272" y1="118.8" x2="272" y2="147.55" stroke="#362f39" stroke-width="0.8"/>
+<line x1="279" y1="117.2" x2="279" y2="146.2" stroke="#362f39" stroke-width="0.8"/>
+</g>
+<path d="M 229 1 H 248" fill="none" stroke="#362f39" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="0" y1="178" x2="0" y2="208" stroke="#8f8790" stroke-width="0.55"/>
+<line x1="300" y1="178" x2="300" y2="208" stroke="#8f8790" stroke-width="0.55"/>
+<line x1="0" y1="203" x2="300" y2="203" stroke="#a25533" stroke-width="0.7" marker-start="url(#dim-start)" marker-end="url(#dim-end)"/>
+<text x="150.0" y="197" fill="#a25533" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">300</text>
+<line x1="0" y1="126" x2="0" y2="228" stroke="#8f8790" stroke-width="0.55"/>
+<line x1="148" y1="126" x2="148" y2="228" stroke="#8f8790" stroke-width="0.55"/>
+<line x1="0" y1="223" x2="148" y2="223" stroke="#a25533" stroke-width="0.7" marker-start="url(#dim-start)" marker-end="url(#dim-end)"/>
+<text x="74.0" y="217" fill="#a25533" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">148 to front of instrument panel</text>
+<text x="0" y="247" fill="#625665" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Keyboard front at left  ·  rear at right</text>
+</g>
+<line x1="62" y1="432" x2="1097" y2="432" stroke="#8f8790" stroke-width="0.55"/>
+<g id="top-plan" transform="translate(122 495)">
+<text x="0" y="-17" fill="#362f39" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">TOP PLAN</text>
+<path d="M 0 283 V 161 Q 0 154 11 143 L 15 25 Q 15 0 43 0 H 399 Q 425 0 425 25 L 429 143 Q 440 152 440 161 V 283 Q 440 300 426 300 H 14 Q 0 300 0 283 Z" fill="none" stroke="#362f39" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 16 34 H 425 M 17 102 H 423 M 13 152 H 430" fill="none" stroke="#362f39" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 23 105 H 417 M 23 145 H 417 M 58 108 H 286 M 58 142 H 286 M 303 109 H 409 M 303 140 H 409" fill="none" stroke="#362f39" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="top-flush-indicators">
+<rect x="349" y="77" width="7" height="3" rx="0.65" fill="none" stroke="#a25533" stroke-width="0.72"/>
+<rect x="362" y="77" width="7" height="3" rx="0.65" fill="none" stroke="#a25533" stroke-width="0.72"/>
+<rect x="375" y="77" width="7" height="3" rx="0.65" fill="none" stroke="#a25533" stroke-width="0.72"/>
+</g>
+<g id="top-keyboard-deck">
+<rect x="17" y="165" width="406" height="114" rx="8" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="28" y="180" width="18" height="18" rx="2" fill="none" stroke="#a25533" stroke-width="0.72"/>
+<rect x="49" y="180" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="70" y="180" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="91" y="180" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="112" y="180" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="133" y="180" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="154" y="180" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="175" y="180" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="196" y="180" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="217" y="180" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="238" y="180" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="259" y="180" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="280" y="180" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="301" y="180" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="322" y="180" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="343" y="180" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="31" y="204" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="52" y="204" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="73" y="204" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="94" y="204" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="115" y="204" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="136" y="204" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="157" y="204" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="178" y="204" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="199" y="204" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="220" y="204" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="241" y="204" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="262" y="204" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="283" y="204" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="304" y="204" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="325" y="204" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="31" y="228" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="52" y="228" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="73" y="228" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="94" y="228" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="115" y="228" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="136" y="228" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="157" y="228" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="178" y="228" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="199" y="228" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="220" y="228" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="241" y="228" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="262" y="228" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="283" y="228" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="304" y="228" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="325" y="228" width="18" height="18" rx="2" fill="none" stroke="#a25533" stroke-width="0.72"/>
+<rect x="346" y="228" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="28" y="252" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="49" y="252" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="70" y="252" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="91" y="252" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="112" y="252" width="102" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="217" y="252" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="238" y="252" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="259" y="252" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="280" y="252" width="18" height="18" rx="2" fill="none" stroke="#362f39" stroke-width="0.72"/>
+<rect x="301" y="252" width="18" height="18" rx="2" fill="none" stroke="#a25533" stroke-width="0.72"/>
+<rect x="322" y="252" width="18" height="18" rx="2" fill="none" stroke="#a25533" stroke-width="0.72"/>
+<rect x="343" y="252" width="18" height="18" rx="2" fill="none" stroke="#a25533" stroke-width="0.72"/>
+<circle cx="391" cy="190" r="10" fill="none" stroke="#362f39" stroke-width=".72"/>
+<circle cx="391" cy="190" r="8" fill="none" stroke="#362f39" stroke-width=".72"/>
+<line x1="391" y1="190" x2="395" y2="183" stroke="#362f39" stroke-width="0.8"/>
+</g>
+<text x="220" y="324" fill="#625665" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" text-anchor="middle">FRONT EDGE</text>
+</g>
+<g id="design-notes" transform="translate(744 495)">
+<text x="0" y="-17" fill="#362f39" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">BUILD NOTES</text>
+<text x="0" y="6" fill="#362f39" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">Housing</text>
+<text x="0" y="25" fill="#625665" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Low orange shell, sloped faceplate, continuous top.</text>
+<text x="0" y="42" fill="#625665" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Set back three small flush amber indicators.</text>
+<text x="0" y="70" fill="#362f39" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">Front face</text>
+<text x="0" y="89" fill="#625665" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">208 × 75 main CRT opening in front projection.</text>
+<text x="0" y="106" fill="#625665" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Three seated toggles on the left. Spectrum</text>
+<text x="0" y="123" fill="#625665" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">display over recessed USB-A, USB-C and audio.</text>
+<text x="0" y="152" fill="#362f39" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">Keyboard deck</text>
+<text x="0" y="171" fill="#625665" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Pale mechanical keys with orange arrow cluster.</text>
+<text x="0" y="188" fill="#625665" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Dark rotary encoder on the upper right of the deck.</text>
+<text x="0" y="216" fill="#362f39" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">Right side</text>
+<text x="0" y="235" fill="#625665" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Recessed finned grille near the lower rear.</text>
+<text x="0" y="252" fill="#625665" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Match the reference’s short, blunt rear silhouette.</text>
+<text x="0" y="289" fill="#a25533" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start">440 × 300 × 178 mm assumed for blockout.</text>
+<text x="0" y="309" fill="#625665" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Adjust proportions against the three-quarter artwork.</text>
+</g>
+<line x1="62" y1="845" x2="1097" y2="845" stroke="#8f8790" stroke-width="0.55"/>
+<text x="62" y="868" fill="#625665" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">Editable linework  ·  front, right and top share a common scale</text>
+<text x="1097" y="868" fill="#625665" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" text-anchor="end">CBC  /  INDUSTRIAL DESIGN</text>
+</svg>

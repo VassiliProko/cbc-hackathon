@@ -1,0 +1,27 @@
+/* "Dither fade" transition (see dive.js). Everything here applies only while html.dive is set:
+   WebGL 2 available and reduced motion off. Otherwise the page keeps its plain scroll. */
+.dive-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; visibility: hidden; }
+
+/* one screen of stage plus the scroll distance the camera move and transition play over
+   (--dive-length comes from PATH.dive in site-3d.js, whose stops are measured along it) */
+.dive .journey { height: calc(max(100svh, 25rem) + var(--dive-length, 225svh)); }
+
+/* About overlaps the last screen of the journey, so the shader's final frame and the real text line up */
+.dive .about {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-height: max(100svh, 25rem);
+	margin-top: calc(-1 * max(100svh, 25rem));
+	padding-block: clamp(4rem, 9svh, 7rem);
+	background: var(--screen);
+	opacity: 0;
+	pointer-events: none;
+}
+.dive .about > .section-inner { width: 100%; }
+.dive .about.is-arrived, .dive .about:focus-within { opacity: 1; pointer-events: auto; }
+/* the last bit of the resolve: the real section, already animating, fades in over the shader's final frame.
+   No transition on the way back, because the section moves off that frame as soon as the visitor scrolls up. */
+.dive .about.is-arrived { transition: opacity .28s linear; }

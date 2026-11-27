@@ -1,0 +1,307 @@
+/* Inside the computer: one continuous circuit board from About to the footer.
+   About (processor) → Tracks (memory) → Last year (display and hatches) → Sponsors (chips) → FAQ (card trays) → Team (laptop interior).
+   Type: --hero-sans for reading, --hero-mono (a pixel face, sized in steps of 11px) for headings and labels. */
+
+.inside { position: relative; font-family: var(--hero-sans); color: #f9e2bb; }
+.inside :is(h2, h3, h4) { margin: 0; font-family: var(--hero-mono); font-weight: 400; letter-spacing: 0; text-wrap: balance; }
+.inside p { margin: 0; line-height: 1.55; }
+.inside h2 { font-size: 55px; line-height: 1.1; }
+.inside ul { margin: 0; padding: 0; list-style: none; }
+.wide { width: min(100% - 2 * clamp(24px, 4vw, 48px), 1200px); margin-inline: auto; }
+
+.sprite { display: block; width: calc(var(--cols, 24) * var(--px, 5px)); height: calc(var(--rows, 29) * var(--px, 5px)); max-width: 100%; }
+
+/* links look like keys on an old keyboard */
+.port-link {
+	display: inline-block;
+	padding: .75rem 1rem .7rem;
+	font: 400 11px/1.4 var(--hero-mono);
+	text-decoration: none;
+	color: #2d1a15;
+	background: #ffb65e;
+	border-radius: 3px;
+	border-bottom: 4px solid #9a4a16;
+	transition: transform .1s;
+}
+.port-link:hover { background: #ffc783; }
+.port-link:active { transform: translateY(2px); }
+
+/* ---------------------------------------------------------------- About: processor */
+.about.logic { overflow: hidden; display: flex; flex-direction: column; justify-content: center; min-height: max(100svh, 25rem); padding-block: clamp(2.5rem, 7svh, 5rem); background: #20140f; }
+.board { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.logic-core { position: relative; width: 100%; max-width: 52rem; text-align: center; }
+.mascot { display: flex; justify-content: center; margin-bottom: 52px; }   /* room for the processor drawn under its feet */
+.mascot .sprite { --px: clamp(4px, .75svh, 7px); }
+.logic h2 { max-width: 15em; width: fit-content; margin-inline: auto; padding-inline: .3em; }
+.logic-copy { margin: 1.5rem auto 0; max-width: 39rem; color: #e4c9ab; font-size: 1.0625rem; text-wrap: pretty; }
+/* a solid backing keeps traces from running through the words */
+.logic-copy p, .logic h2 { background: #20140f; }
+/* the prize plate: flat fills and borders only, so the dive snapshot can draw it */
+.prize { display: flex; align-items: center; gap: 1.25rem; width: fit-content; margin: 1.75rem auto 0; padding: .6rem 1.75rem .6rem 1rem; background: #2d1a10; border: 3px solid #d89a45; border-bottom: 8px solid #8c5a24; }
+.trophy { --px: clamp(3px, .5svh, 4px); width: calc(28 * var(--px)); height: calc(28 * var(--px)); }
+.prize p { display: flex; flex-direction: column; align-items: flex-start; text-align: left; font-family: var(--hero-mono); line-height: 1.1; }
+.prize strong { font-weight: 400; font-size: 66px; color: #ffcf5c; }
+.prize span { font-size: 22px; color: #f9e2bb; }
+
+/* ---------------------------------------------------------------- the board under everything else */
+.machine {
+	position: relative;
+	overflow: hidden;
+	/* the solder mask warms and cools slowly, with no hard edge between areas */
+	background: linear-gradient(#20140f 0, #291720 14%, #271721 28%, #20140f 44%, #261712 62%, #251520 80%, #1d110d 100%);
+}
+.traces { position: absolute; top: 0; left: 0; image-rendering: pixelated; pointer-events: none; }
+.machine > section { padding-block: clamp(4.5rem, 8vw, 7rem) clamp(1.5rem, 3vw, 3rem); }
+.machine > section:last-child { padding-bottom: clamp(6rem, 10vw, 9rem); }
+.section-head { position: relative; width: fit-content; max-width: 40rem; margin: 0 auto clamp(2.5rem, 5vw, 3.5rem); padding: .5rem 1.25rem; text-align: center; background: radial-gradient(closest-side, #1d100cf2 55%, #1d100c00); }
+.section-head p { margin-top: 1rem; font-size: 1.125rem; color: #e4c9ab; }
+.section-head .notice { display: inline-block; margin-top: 1.25rem; padding: .65rem 1rem .65rem 2.4rem; text-align: left; font-size: .9375rem; color: #2d1a15; background: radial-gradient(circle at 1.2rem 50%, #b8321f 0 5px, #7a1c10 6px, transparent 7px), #ffcf86; border-radius: 3px; box-shadow: 0 4px 0 #9a5a1e; }
+.notice strong { font-weight: 700; }
+
+/* ---------------------------------------------------------------- Tracks: memory sticks in 3D sockets */
+.inside .slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3.5rem 6px; }
+.cart { display: flex; flex-direction: column; }
+.stick { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; margin-inline: 14px; filter: drop-shadow(8px 10px 6px #0b040680); transition: transform .22s cubic-bezier(.3, 1.4, .5, 1); }
+.paint { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stick-body { position: relative; flex: 1; padding: 48px 14px 102px; color: #fff4e0; text-shadow: 0 1px 2px #1a07089c; }
+.cart-art { display: grid; place-items: end center; height: 190px; margin-bottom: 1.1rem; padding-bottom: 10px; border-radius: 6px; background: linear-gradient(#fdf1d8 0 80%, #dfbd8a 80%, #ecd2a6); border: 3px solid #1a0d10; box-shadow: inset 0 6px 14px #6a38104d, 0 2px 0 #ffe8c466; }
+.cart-art .sprite { --px: 5px; }
+.inside .cart h3 { font-size: 22px; line-height: 1.25; min-height: 3.75em; margin-bottom: .6rem; }
+.cart p { font-size: .9375rem; }
+.inside .cart ul { margin-top: 1rem; padding-top: .9rem; border-top: 2px dashed #fff4e066; font-size: .875rem; line-height: 1.4; }
+.cart ul li { position: relative; padding-left: 16px; }
+.cart ul li + li { margin-top: .5rem; }
+.cart ul li::before { content: ""; position: absolute; left: 0; top: .45em; width: 6px; height: 6px; background: currentColor; }
+.cart[style*="#d29a2c"] .stick-body { color: #25110d; text-shadow: 0 1px 1px #ffe8c480; }
+.cart[style*="#d29a2c"] ul { border-color: #25110d66; }
+
+.socket { position: relative; height: 62px; margin-top: -28px; }
+.socket-back { position: absolute; left: 6px; top: 3px; width: calc(100% - 12px); height: 18px; }
+.socket-front { position: absolute; z-index: 2; left: 6px; top: 20px; width: calc(100% - 12px); height: 42px; }
+/* ejector clips that hold the stick by its side notches */
+.latch {
+	position: absolute; z-index: 3; bottom: 16px; left: 0; width: 22px; height: 68px;
+	transform-origin: 50% 100%;
+	background: linear-gradient(105deg, #fff0d6 0 22%, #d9bf9d 45%, #9d7f68 78%, #6d5348);
+	clip-path: polygon(10% 8%, 45% 0, 70% 4%, 72% 24%, 100% 30%, 100% 40%, 66% 46%, 70% 100%, 4% 100%, 0 34%);
+	transition: transform .22s cubic-bezier(.3, 1.4, .5, 1);
+}
+.latch:last-child { left: auto; right: 0; scale: -1 1; }
+@media (hover: hover) {
+	.cart:hover .stick { transform: translateY(-16px); }
+	.cart:hover .latch { transform: rotate(-17deg); }
+}
+
+/* ---------------------------------------------------------------- Last year: counters, display, hatches */
+.inside .readouts { display: flex; justify-content: center; gap: 1rem; width: fit-content; margin: 0 auto; }
+.readouts div { display: flex; flex-direction: column-reverse; align-items: center; min-width: 11rem; padding: .8rem 1.25rem .9rem; border: 4px solid #5a3a30; border-radius: 6px; background: radial-gradient(circle, #4a2a1c 1px, transparent 1.5px) 0 0 / 6px 6px, #170c0a; box-shadow: 0 8px 0 #0b040666; }
+.readouts dt { font: 400 11px/1.4 var(--hero-mono); color: #e4c9ab; }
+.readouts dd { margin: 0; font: 400 55px/1.1 var(--hero-mono); color: #ffb65e; text-shadow: 0 0 12px #ff8a2a99; }
+
+.monitor { position: relative; max-width: 760px; margin: clamp(5rem, 9vw, 7rem) auto 0; }
+.perch { --px: 4px; position: absolute; right: 28px; bottom: calc(100% - 4px); z-index: 1; }
+.monitor-frame {
+	position: relative;
+	padding: 22px;
+	border-radius: 12px;
+	background:
+		radial-gradient(circle at 11px 11px, #e9d6bb 0 3px, #7d675a 4px, transparent 5px),
+		radial-gradient(circle at calc(100% - 11px) 11px, #e9d6bb 0 3px, #7d675a 4px, transparent 5px),
+		radial-gradient(circle at 11px calc(100% - 11px), #e9d6bb 0 3px, #7d675a 4px, transparent 5px),
+		radial-gradient(circle at calc(100% - 11px) calc(100% - 11px), #e9d6bb 0 3px, #7d675a 4px, transparent 5px),
+		linear-gradient(135deg, #77495a, #3d2430 35%, #24131a);
+	box-shadow: inset 0 2px 0 #ffd9b055, 0 12px 0 #12080a, 0 26px 30px #0b040680;
+}
+.monitor-frame::after { content: ""; position: absolute; inset: 22px; pointer-events: none; background: repeating-linear-gradient(transparent 0 2px, #1a08002b 2px 3px); }
+.monitor img { display: block; width: 100%; height: auto; }
+.monitor figcaption { margin-top: 2rem; text-align: center; font: 400 11px/1.4 var(--hero-mono); color: #e4c9ab; }
+
+.inside .sub { margin: 5rem 0 1.5rem; font-size: 22px; text-align: center; }
+.inside .hatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 3vw, 2.5rem); max-width: 66rem; margin-inline: auto; }
+.hatch-box { display: flex; flex-direction: column; perspective: 600px; }
+/* the cover, swung open */
+.lid {
+	height: 46px; margin-inline: 6px; transform-origin: bottom; transform: rotateX(34deg); border-radius: 5px 5px 0 0;
+	background:
+		radial-gradient(circle at 14px 12px, #e9d6bb 0 3px, #6d5348 4px, transparent 5px),
+		radial-gradient(circle at calc(100% - 14px) 12px, #e9d6bb 0 3px, #6d5348 4px, transparent 5px),
+		repeating-linear-gradient(90deg, transparent 0 14px, #1a080b73 14px 20px) center 60% / 40% 14px no-repeat,
+		linear-gradient(170deg, #a8693f, #6f3b28 55%, #4a251c);
+	box-shadow: inset 0 2px 0 #ffd9b080;
+}
+.well { flex: 1; display: flex; flex-direction: column; padding: 0 10px 10px; background: #0f0708; border: 5px solid #5b3443; border-top-color: #2e1a22; border-bottom-color: #82505f; border-radius: 4px; box-shadow: inset 0 10px 18px #000c, 0 10px 0 #0b040666; }
+.loom { display: block; width: 100%; height: 46px; fill: none; stroke-width: 4; stroke-linecap: round; }
+.loom path { vector-effect: non-scaling-stroke; }
+.plate { position: relative; flex: 1; padding: 1.4rem 1.2rem 1.3rem; color: #2d1a15; background: linear-gradient(160deg, #fbecd0, #e6c99d); border-radius: 3px; }
+.plate::before { content: ""; position: absolute; left: 50%; top: -6px; width: 48%; height: 12px; transform: translateX(-50%); background: repeating-linear-gradient(90deg, #e0a443 0 7px, #5a3a20 7px 11px); border-radius: 2px; }
+.inside .plate h4 { font-size: 22px; margin-bottom: .5rem; }
+.recap-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.75rem; }
+
+/* ---------------------------------------------------------------- Sponsors: logos set in soldered chips */
+.chip-bank { max-width: 62rem; margin: 0 auto 2.75rem; }
+.inside .chip-bank h3 { margin-bottom: 1.25rem; font-size: 11px; text-align: center; color: #e4c9ab; }
+.inside .chip-bank ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); padding-inline: 10px; }
+.ic {
+	position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem;
+	height: 100%; min-height: 6.5rem; padding: 1rem; text-align: center; text-decoration: none; isolation: isolate;
+	background: linear-gradient(140deg, #4a2e34, #1d1013 40%, #0e0709);
+	border-radius: 4px;
+	box-shadow: inset 0 2px 0 #c79b8a59, 0 7px 0 #0b040673;
+	transition: transform .12s, box-shadow .12s;
+}
+/* legs: two strips poking out of each side, behind the package */
+.ic::before { content: ""; position: absolute; z-index: -2; inset: 12px -10px; background: repeating-linear-gradient(#f0c87e 0 4px, #8c5a24 4px 6px, transparent 6px 13px); }
+.ic::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: 4px; background: inherit; }
+/* a white window in the package, so each logo shows in its own colours */
+.ic .logo { display: grid; place-items: center; align-self: stretch; height: 7.5rem; margin-bottom: .5rem; overflow: hidden; background: #fff; border-radius: 3px; }
+.ic .logo img { width: 6.75rem; height: 6.75rem; object-fit: contain; }
+/* a small wordmark on a square of white: let it fill the width and crop the empty top and bottom */
+.ic .logo img.wordmark-logo { width: min(100%, 13rem); height: 7.5rem; object-fit: cover; }
+.ic strong { font: 400 22px/1.2 var(--hero-mono); color: #f9e2bb; }
+.ic span { font-size: .8125rem; color: #d7ac86; }
+.ic:hover { transform: translateY(-3px); box-shadow: inset 0 2px 0 #ffcf8680, 0 10px 0 #0b040659, 0 0 24px #ff8a2a40; }
+.ic.empty { background: #1a0e0b; border: 2px dashed #d89a45; box-shadow: none; }
+.ic.empty::after { display: none; }
+.ic.empty::before { display: none; }
+
+/* ---------------------------------------------------------------- FAQ: card trays. Pushing the red switch down releases a tray, like a SIM or SD card, with the answer on it */
+.bays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 2rem 2.25rem; max-width: 62rem; margin-inline: auto; }
+/* each column stacks on its own, so an open bay only pushes down the ones under it */
+.inside .bays ul { display: grid; gap: 1.75rem; }
+.bay { text-align: left; }
+.bay-face { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 12px 17px; font: inherit; color: inherit; text-align: left; background: linear-gradient(#573634, #362021 12px, #29181a); border: 0; border-radius: 8px; cursor: pointer; box-shadow: inset 0 1px 0 #f0bfa066, inset 0 -2px 0 #0b040699, 0 8px 18px #070304a6; }
+.bay-face:focus-visible { outline: 3px solid #ffb65e; outline-offset: 4px; }
+/* the mouth the tray comes out of */
+.bay-face::after { content: ""; position: absolute; left: 18px; right: 18px; bottom: 0; height: 5px; background: #050202; border-radius: 3px 3px 0 0; box-shadow: 0 -1px 0 #e3a58540; }
+.bay-question { display: flex; flex: 1; align-items: center; align-self: stretch; min-width: 0; padding: .8rem 1rem; font: 400 22px/1.3 var(--hero-mono); color: #fff0d8; text-wrap: balance; background: linear-gradient(#261517, #1d1011); border-radius: 3px; box-shadow: inset 0 1px 0 #e3a58540, 0 0 0 1px #0a0404; }
+/* the switch: a ridged red key in an upright well. It stands at the top when off; pushed down, it stays down and lights up */
+.switch { flex: none; width: 40px; height: 76px; padding: 5px; background: #060202; border-radius: 8px; box-shadow: inset 0 4px 7px #000, 0 1px 0 #e3a58566; }
+.switch i { position: relative; display: block; height: 42px; border-radius: 5px; background: linear-gradient(#dd5642, #b82b1e 24%, #9c1e15 80%, #7d130d); box-shadow: inset 0 1px 0 #ff9d8a, inset 0 -2px 0 #55080599, 0 6px 0 #4a0905, 0 9px 7px #000; transition: translate .17s cubic-bezier(.45, 0, .35, 1.6), box-shadow .17s, filter .17s; }
+.switch i::after { content: ""; position: absolute; inset: 11px 6px; background: repeating-linear-gradient(#ffb7a666 0 1px, #5c0b0780 1px 3px, #0000 3px 7px); }
+.bay-face:hover .switch i { translate: 0 3px; filter: brightness(1.14); box-shadow: inset 0 1px 0 #ff9d8a, inset 0 -2px 0 #55080599, 0 4px 0 #4a0905, 0 6px 6px #000; }
+.bay-face:active .switch i { translate: 0 14px; }
+.bay-face[aria-expanded="true"] .switch i { translate: 0 23px; background: linear-gradient(#ff9474, #ff4c2c 26%, #ea2e1a 78%, #bd1d10); box-shadow: inset 0 1px 0 #ffd0bd, inset 0 -2px 0 #8c100899, 0 1px 0 #4a0905, 0 0 15px 2px #ff3a1e80; }
+/* the tray: a metal frame carrying the answer card. Shut, only its end shows in the mouth */
+.bay-tray { margin: -8px 24px 0; filter: drop-shadow(0 5px 5px #07030499); }
+.bay-drawer { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .26s cubic-bezier(.4, 0, .6, 1), visibility 0s .26s; }
+/* the card is pinned to the tray's far end, so it travels out of the mouth rather than being uncovered */
+.bay-drawer > div { display: flex; flex-direction: column; justify-content: flex-end; min-height: 0; overflow: hidden; }
+.bay-card { flex: none; padding: 17px 9px 1px; background: linear-gradient(90deg, #e3cfbb, #a58d7d 9px, #917a6b calc(100% - 9px), #6f5a4f); }
+.inside .bay-card p { padding: .85rem 1rem .95rem; color: #2d1a15; background: linear-gradient(160deg, #fcefd5, #e8cca1); border-radius: 3px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%); }
+.bay-card a { font-weight: 600; color: #8c360b; }
+.bay-lip { position: relative; display: block; height: 18px; background: linear-gradient(#917a6b, #cfbaa6 40%, #f4e3cd 62%, #a58d7d 82%, #614e45); border-radius: 0 0 10px 10px; }
+/* the pinhole */
+.bay-lip::after { content: ""; position: absolute; right: 16px; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: #1a0c0b; box-shadow: 0 1px 0 #fff0d8cc, 0 0 0 1.5px #7d6659; }
+/* released with a spring: fast out, a little past, and back */
+.bay-face[aria-expanded="true"] + .bay-tray .bay-drawer { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .3s cubic-bezier(.15, .85, .3, 1) .08s; }
+.bay-face[aria-expanded="true"] + .bay-tray { animation: release .46s ease-out .08s; }
+@keyframes release { 55% { translate: 0 5px; } 78% { translate: 0 -1px; } }
+
+/* ---------------------------------------------------------------- Team */
+/* the section is the inside of a laptop (painted in inside-laptop.js): room above for the board and heat pipes, below for the trackpad */
+.machine > section.team { padding-block: 23rem 15.5rem; }
+.chassis { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.team .wide { position: relative; text-align: center; }
+.team .section-head { margin-bottom: 2rem; background: none; }
+.crew { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: clamp(.25rem, 1.8vw, 1.5rem); max-width: 39rem; margin: 0 auto 3.5rem; padding: 0 1rem; }
+.crew .sprite { --px: 4px; position: relative; z-index: 1; margin-bottom: -4px; }
+/* the pin header they stand on */
+.crew::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 30px; background: repeating-linear-gradient(90deg, transparent 0 12px, #f0c87e 12px 18px, #8c5a24 18px 20px, transparent 20px 26px) 0 5px / 100% 10px no-repeat, linear-gradient(#4d2d3a, #1f1016); border-radius: 4px; box-shadow: inset 0 2px 0 #ffd9b055, 0 9px 0 #0b040673; }
+
+/* ---------------------------------------------------------------- footer: the back I/O panel */
+.io { position: relative; font-family: var(--hero-mono); color: #f9e2bb; background: linear-gradient(#6c4638, #2c1914 10px, #170c0b 70%); border-top: 3px solid #c58a62; }
+.io .wide { padding-block: 3.5rem 2rem; }
+.sleeper { --px: 3px; position: absolute; right: clamp(1rem, 9vw, 9rem); bottom: calc(100% - 6px); }
+.io-top { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(1.5rem, 5vw, 4rem); }
+.led { width: 252px; height: 132px; box-sizing: content-box; border: 6px solid #4d2d3a; border-radius: 8px; box-shadow: inset 0 0 0 2px #000, 0 8px 0 #0b0406; }
+.io-about p { margin: 0 0 1.25rem; font: 400 22px/1.45 var(--hero-mono); }
+.io nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; font-size: 11px; font-weight: 400; text-shadow: none; }
+.power { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; font-size: 11px; text-decoration: none; }
+.power i { position: relative; width: 72px; height: 72px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fbecd0, #bb9b80 45%, #6d5348 75%); box-shadow: 0 0 0 6px #0d0607, 0 0 0 8px #5a3a30, 0 10px 0 6px #0b0406; transition: transform .1s, box-shadow .1s; }
+/* power symbol */
+.power i::before { content: ""; position: absolute; inset: 20px; border: 4px solid #b8451a; border-radius: 50%; border-top-color: transparent; }
+.power i::after { content: ""; position: absolute; left: 34px; top: 15px; width: 4px; height: 20px; background: #b8451a; }
+.power:hover i { box-shadow: 0 0 0 6px #0d0607, 0 0 0 8px #ffb65e, 0 10px 0 6px #0b0406, 0 0 26px 8px #ff8a2a66; }
+.power:active i { transform: translateY(4px); }
+
+.io .port-panel { display: grid; grid-template-columns: repeat(5, 1fr); margin: 3.25rem 0 0; padding: 1.6rem 1rem 0; list-style: none; border-radius: 8px 8px 0 0; background: linear-gradient(#d8c3a8, #a58a76 6px, #8a705f 70px, transparent 70px); }
+.port-panel a { display: flex; flex-direction: column; align-items: center; text-decoration: none; }
+.port { position: relative; display: block; width: 46px; height: 22px; background: #0b0506; border: 4px solid #4a352c; box-shadow: 0 2px 0 #f2e0c4; }
+.port.usb::after { content: ""; position: absolute; inset: 6px 6px 3px; background: var(--wire); }
+.port.usbc { width: 40px; height: 16px; margin-block: 3px; border-radius: 12px; }
+.port.hdmi { clip-path: polygon(0 0, 100% 0, 100% 55%, 82% 100%, 18% 100%, 0 55%); box-shadow: none; }
+.port.jack { width: 22px; border-radius: 50%; border-width: 5px; }
+.port.lan { width: 34px; height: 28px; margin-block: -3px; clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 70%, 70% 100%, 30% 100%, 30% 70%, 0 70%); box-shadow: none; }
+/* a plug and its lead, waiting just under the port */
+.cable { position: relative; width: 8px; height: 54px; margin-top: 46px; background: var(--wire); box-shadow: inset -3px 0 0 #00000059; transition: margin .18s steps(4), height .18s steps(4); }
+.cable::before { content: ""; position: absolute; left: -9px; top: -16px; width: 26px; height: 24px; border-radius: 3px; background: linear-gradient(100deg, #5b3443, #24131a); box-shadow: inset 0 2px 0 #ffd9b059; }
+.cable::after { content: ""; position: absolute; left: -4px; top: -24px; width: 16px; height: 8px; background: linear-gradient(90deg, #f0c87e, #8c5a24); }
+.port-name { margin-top: .9rem; font-size: 11px; }
+/* hover or focus plugs it in */
+.port-panel a:is(:hover, :focus-visible) .cable { margin-top: 24px; height: 76px; }
+.port-panel a:is(:hover, :focus-visible) .port-name { color: #ffb65e; text-shadow: 0 0 10px #ff8a2a; }
+.io .mail { margin: 2rem 0 0; font-size: 11px; text-align: center; color: #cda98b; }
+
+/* ---------------------------------------------------------------- smaller screens */
+@media (max-width: 1080px) {
+	.inside .slots { grid-template-columns: repeat(2, minmax(0, 24rem)); justify-content: center; column-gap: 1.5rem; }
+	.inside .cart h3 { min-height: 2.5em; }
+}
+@media (max-width: 760px) {
+	.inside h2 { font-size: 33px; }
+	.machine > section.team { padding-block: 18rem 12rem; }
+	.team .wide { width: calc(100% - 84px); }
+	.crew .sprite { --px: 3px; }
+	.logic-copy { font-size: 1rem; }
+	.prize { gap: .75rem; padding-right: 1.1rem; }
+	.trophy { --px: 3px; }
+	.prize strong { font-size: 44px; }
+	.prize span { font-size: 11px; }
+	.mascot .sprite { --px: clamp(3px, .55svh, 5px); }
+	.inside .hatches { grid-template-columns: 1fr; max-width: 24rem; }
+	.inside .chip-bank ul { grid-template-columns: 1fr; max-width: 17rem; margin-inline: auto; }
+	.ic .logo { height: 5.5rem; }
+	.ic .logo img { width: 5rem; height: 5rem; }
+	.ic .logo img.wordmark-logo { width: min(100%, 11rem); height: 5.5rem; }
+	.inside .readouts { width: 100%; }
+	.readouts div { min-width: 0; flex: 1; }
+	.perch { --px: 3px; right: 12px; }
+	.monitor-frame { padding: 14px; }
+	.monitor-frame::after { inset: 14px; }
+	.io-top { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+	.io nav { justify-content: center; }
+	.io-about p { font-size: 11px; }
+	.sleeper { right: 12px; }
+}
+@media (max-width: 900px) {
+	.bays { grid-template-columns: minmax(0, 32rem); justify-content: center; }
+}
+@media (max-width: 480px) {
+	.crew .sprite { --px: 2px; }
+	.bay-face { gap: 9px; padding-inline: 9px; }
+	.bay-question { padding-inline: .75rem; font-size: 16.5px; }
+	.switch { width: 36px; }
+	.bay-tray { margin-inline: 18px; }
+}
+@media (max-width: 620px) {
+	.inside .slots { grid-template-columns: minmax(0, 22rem); }
+	.inside .cart h3 { min-height: 0; }
+	/* two rows of ports: each carries its own piece of the backplate */
+	.io .port-panel { grid-template-columns: repeat(3, 1fr); gap: 1.5rem 6px; padding: 0; background: none; }
+	.port-panel li { padding-top: 1.4rem; border-radius: 8px 8px 0 0; background: linear-gradient(#d8c3a8, #a58a76 6px, #8a705f 62px, transparent 62px); }
+	.port-panel .cable { margin-top: 42px; }
+	.port-panel a:is(:hover, :focus-visible) .cable { margin-top: 24px; }
+}
+@media (max-height: 700px) and (min-width: 761px) {
+	.logic h2 { font-size: 44px; }
+	.logic-copy { margin-top: 1rem; font-size: 1rem; }
+	.mascot .sprite { --px: 4px; }
+	.prize { margin-top: 1rem; }
+	.trophy { --px: 3px; }
+	.prize strong { font-size: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.port-link, .stick, .latch, .ic, .power i, .cable { transition: none; }
+	.switch i, .bay-drawer, .bay-face[aria-expanded="true"] + .bay-tray .bay-drawer { transition: none; }
+	.bay-face[aria-expanded="true"] + .bay-tray { animation: none; }
+}

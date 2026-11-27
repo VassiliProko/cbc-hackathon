@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap');
+
+@font-face {
+	font-family: "Departure Mono";
+	src: url("assets/departure-mono.woff2") format("woff2");
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Bricolage Grotesque";
+	src: url("assets/bricolage-grotesque-latin.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 200 800;
+	font-stretch: 75% 100%;
+	font-display: swap;
+}
+
+:root {
+	color-scheme: dark;
+	--screen: #20140f;
+	--cream: #f9e2bb;
+	--amber: #ffb65e;
+	--ink: #2d1a15;
+	--header-height: 4.5rem;
+	--display: "Instrument Serif", "Baskerville", Georgia, serif;
+	--mono: "DM Mono", "Courier New", monospace;
+	--hero-sans: "Switzer", "Helvetica Neue", Arial, sans-serif;
+	--hero-mono: "Departure Mono", "Courier New", monospace;
+	font-family: system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--screen); color: var(--cream); }
+a { color: inherit; text-underline-offset: .24em; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.skip-link { position: fixed; top: .6rem; left: .6rem; z-index: 5; padding: .8rem; background: var(--screen); transform: translateY(-150%); }
+.skip-link:focus { transform: none; }
+.site-header { position: absolute; inset: 0 0 auto; z-index: 2; color: var(--cream); background: transparent; font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; text-shadow: 0 1px 12px #210c0980; }
+.nav-inner {
+	width: min(100% - 2 * clamp(20px, 4vw, 48px), 1200px);
+	min-height: var(--header-height);
+	margin: auto;
+	padding-block: .65rem;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+}
+.wordmark { display: inline-flex; align-items: baseline; gap: .45em; font-size: 1.25rem; font-weight: 800; font-stretch: 90%; line-height: 1; letter-spacing: -.02em; white-space: nowrap; text-decoration: none; }
+.wordmark-school { margin-left: .45em; color: #e4c9ab; font-size: .875rem; font-weight: 500; font-stretch: 100%; letter-spacing: 0; }
+nav { display: flex; align-items: center; gap: clamp(.8rem, 2.6vw, 2rem); font-size: 1.0625rem; font-weight: 500; line-height: 1.6; }
+nav a { padding-block: .5rem; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 2px) / 0 2px no-repeat; transition: background-size .24s; }
+nav a:hover, nav [aria-current] { background-size: 100% 2px; }
+
+.journey { position: relative; }
+.scroll-ready .journey { height: 188svh; }
+.stage {
+	position: relative;
+	height: 100svh;
+	min-height: 25rem;
+	overflow: hidden;
+	isolation: isolate;
+	background: #3a201a;
+}
+.scroll-ready .stage { position: sticky; top: 0; }
+.world, .screen-fill { position: absolute; inset: 0; pointer-events: none; }
+.world { transform-origin: center; transform: translate3d(var(--pan-x, 0px), var(--pan-y, 0px), 0) scale(var(--zoom, 1)); }
+.artwork-frame { position: absolute; inset: 0; container-type: size; }
+.artwork {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: max(100cqw, calc(100cqh * 1672 / 941));
+	aspect-ratio: 1672 / 941;
+	transform: translate(-50%, -50%);
+}
+.workbench { display: block; width: 100%; height: 100%; }
+.terminal {
+	position: absolute;
+	left: 25.05%;
+	bottom: -1.13%;
+	width: 55.5%;
+	height: auto;
+	filter: drop-shadow(0 .6rem .55rem #180906b0);
+}
+.screen-fill {
+	z-index: 1;
+	background: var(--screen);
+	opacity: var(--screen-opacity, 0);
+}
+.hero-copy {
+	position: relative;
+	width: min(100% - 2.5rem, 48rem);
+	margin: 0 auto;
+	padding-top: max(calc(var(--header-height) + 1rem), 10.5svh);
+	text-align: center;
+	opacity: var(--scene-labels, 1);
+	transform: translateY(var(--copy-rise, 0px));
+}
+.event-date { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .65rem; margin: 0 0 .85rem; font: 400 16.5px/1.4 var(--hero-mono); text-shadow: 0 1px 2px #1a0806, 0 0 10px #1a0806; }
+.event-date > span { width: .29rem; height: .29rem; background: var(--amber); }
+h1 { font: 400 clamp(3.1rem, min(8vw, 10svh), 7rem)/.86 var(--display); letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+.hero-copy h1 { font-family: var(--hero-sans); font-weight: 400; font-size: clamp(2.75rem, min(6vw, 8svh), 5.5rem); line-height: .96; letter-spacing: -.045em; text-shadow: 0 2px 24px #23100d88; }
+/* Apply: a command line cut from the same glass as the terminal on the desk. Running it prints the reply inside. */
+.apply {
+	display: inline-block;
+	margin-top: 1.25rem;
+	text-align: left;
+	font: 400 16.5px/1.2 var(--hero-mono);
+	background: #150a06;
+	border: 2px solid #c58a62;
+	border-radius: .35rem;
+}
+.command { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 2.4rem; padding: .35rem .35rem .35rem .9rem; color: #ffd08a; transition: background-color .15s; }
+.command::-webkit-details-marker { display: none; }
+.command:hover { background: #2b170c; }
+.command:focus-visible { outline-color: var(--cream); outline-offset: 5px; }
+.command-line { white-space: pre; }
+.prompt { color: #f07a2c; }
+.command kbd { display: grid; place-items: center; width: 2.25rem; height: 1.9rem; font: inherit; color: #2a120a; background: #ffb65e; border-radius: .2rem; transition: background-color .15s; }
+.command:hover kbd { background: #ffd08a; }
+.command:active kbd { transform: translateY(1px); }
+/* the reply wraps inside the box, so running the command never changes its width */
+.apply-status { width: 0; min-width: 100%; margin: 0; padding: .55rem .9rem .65rem; border-top: 1px solid #5a3322; color: var(--cream); }
+.scroll-link {
+	position: absolute;
+	bottom: .85rem;
+	right: clamp(.9rem, 3.5vw, 3rem);
+	padding: .45rem .6rem;
+	color: #ffe0ab;
+	background: #2a1712e8;
+	border-radius: .2rem;
+	font: 11px var(--hero-mono);
+	text-decoration: none;
+	opacity: var(--scene-labels, 1);
+}
+.stage[data-copy-hidden] :is(.hero-copy, .scroll-link) { visibility: hidden; }
+
+.section-inner { max-width: 75rem; padding-inline: clamp(1.25rem, 5vw, 4rem); margin-inline: auto; }
+
+@media (max-width: 700px) {
+	.club-link { display: none; }
+	.wordmark-school { display: none; }
+	.artwork-frame { inset: auto 0 0; height: 58%; }
+	.terminal { left: calc(50% - 35.25cqw); bottom: calc(50% - 39cqh - 3.375cqw); width: 70.5cqw; }
+	.stage { background: #381d18; }
+	.hero-copy { padding-top: calc(var(--header-height) + 1.75rem); }
+	.hero-copy h1 { font-size: clamp(2.25rem, 10vw, 4.25rem); }
+	.event-date { gap: .45rem; font-size: 11px; }
+}
+@media (max-width: 390px) {
+	.nav-inner { gap: .6rem; width: calc(100% - 1.5rem); }
+	.wordmark { font-size: .9rem; gap: .34rem; }
+	nav { gap: .65rem; font-size: .8rem; }
+}
+@media (max-height: 630px) and (min-width: 701px) {
+	.hero-copy { padding-top: calc(var(--header-height) + .9rem); }
+	.hero-copy h1 { font-size: min(7.5svh, 4.25rem); }
+	.event-date { margin-bottom: .5rem; }
+	.apply { margin-top: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.scroll-ready .journey { height: auto; }
+	.scroll-ready .stage { position: relative; }
+	.command, .command kbd, nav a { transition: none; }
+}
+
+/* ---- 3D terminal (WebGL). The painted terminal stays as a fallback until the model loads. */
+.terminal-3d { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .8s; }
+.stage.has-3d .terminal-3d { opacity: 1; }
+/* no painted placeholder: the stage is the scene's dark wall colour until the 3D fades in */
+.stage { background: #1f0d09; }
