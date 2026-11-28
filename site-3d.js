@@ -1,17 +1,20 @@
 // CBC hero: a painterly 3D desk scene.
 // Wall = scanned CC0 brick, lit by the lamp (static). Desk, terminal and props = assets/cbc-desk-scene.glb.
-// Scroll: the camera orbits round until it is square to the terminal (the scene stays put), dives into the screen,
+// Load: it sits framed under the intro and opens to the full screen as that scrolls away.
+// Scroll: the camera then orbits round until it is square to the terminal (the scene stays put), dives into the screen,
 // then the "Dither fade" transition (dive.js) hands off to About. Without it, .screen-fill fades across instead.
 // Painterly look = brush-stroke albedo breakup + soft rim light on every material, then a Kuwahara filter + paper grain.
 // (The earlier terminal-only version lives in site-3d-terminal.js.)
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { createDive } from "./dive.js";
+import { createDive } from "./dive.js?v=2";
 
 const journey = document.querySelector(".journey");
 const stage = document.querySelector(".stage");
 const canvas = document.querySelector(".terminal-3d");
+const intro = document.querySelector(".intro");
+const copy = intro.querySelector(".container");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const ease = (v) => v * v * (3 - 2 * v);
@@ -19,6 +22,13 @@ const smoothRange = (v, a, b) => ease(clamp((v - a) / (b - a)));
 const RAD = Math.PI / 180;
 const ASSET_V = "15";                    // bump after re-exporting the .glb (busts the browser cache)
 const DEBUG_NOPOST = new URLSearchParams(location.search).has("nopost");   // ?nopost = skip the paint filter (perf check)
+// Render budget. The picture is low-res by design (2 px blocks), so it needs far fewer pixels than a retina screen has.
+const QUALITY = {
+	output: 1.5,       // most canvas pixels per CSS px
+	scene: 1.25,       // most 3D pixels per CSS px, before the paint filter
+	samples: 4,        // antialiasing on the 3D pass
+	idleMs: 48,        // while nobody scrolls, redraw about 20 times a second (the screen's own pace)
+};
 
 /* ------------------------------------------------------------------ tuning */
 const POSE = {
@@ -27,13 +37,16 @@ const POSE = {
 	startElev: 10 * RAD,         // camera height at the start
 	startWidth: 1.0,           // metres of desk across the viewport at the start (desktop)
 	startWidthMobile: 0.5,
-	mobileDrop: 0.17,           // portrait: share of the viewport height the start frame is pushed down
+	startHeight: 0.52,         // and at least this much of the scene top to bottom, so the short opening frame holds it
+	mobileDrop: [-0.05, 0.08], // portrait: the desk's offset down, as a share of the frame height: framed, then full screen
 	startTarget: [0, 0.15, -0.03],
 	fillOverscan: 0.9,
 	diveMinScreenShare: 0.5,    // with the dive: never end closer than this share of the glass width (keeps the wordmark on phones)
 	paint: 1.6,                 // Kuwahara spread in px at the start (0 = off); fades to 0 as we dive into the screen
 	pixel: 2,                   // retro pixel block in CSS px for the hero (1 = off); drops back to native as we dive
 };
+// The opening frame under the intro (px). It opens to the full screen while the intro scrolls away.
+const FRAME = { gap: 16, minHeight: 240, outset: 24 };
 // Scroll positions. "plain" is the fallback, in shares of the journey (0..1). "dive" is in svh scrolled
 // (100 = one screen), so each stretch can be retimed without moving the others.
 const PATH = {
@@ -80,6 +93,40 @@ const COLORS = {
 	amber: "#ffb347", amberHot: "#ffd08a",
 };
 
+/* ------------------------------------------------------------------ opening frame */
+// The stage is pinned to the screen from the first pixel of scroll, underneath the header and intro. Those scroll
+// away natively and uncover it, and white mattes that make the frame slide off. Nothing is clipped, resized or moved
+// along with the page, so the picture cannot judder against the scroll.
+const frame = { lead: 0, side: 0, open: -1 };
+const moving = () => document.documentElement.classList.contains("scroll-ready");
+
+// layout reads, only when the layout changes
+function measureFrame() {
+	frame.lead = intro.getBoundingClientRect().bottom + window.scrollY;
+	frame.side = Math.max(12, copy.getBoundingClientRect().left - FRAME.outset);
+	journey.style.setProperty("--lead", `${frame.lead}px`);
+	for (const el of [stage, intro]) el.style.setProperty("--side", `${frame.side}px`);
+	frame.open = -1;
+}
+
+// Slides the mattes to match the scroll and returns the uncovered window in stage px: the camera and the paint filter
+// compose the picture inside it.
+function openFrame(W, H) {
+	if (!moving()) return { open: 1, x: 0, y: 0, w: W, h: H };
+	const open = frame.lead > 0 ? clamp(window.scrollY / frame.lead) : 1;
+	const x = frame.side * (1 - ease(open)), gap = FRAME.gap * (1 - open);
+	if (open !== frame.open) {
+		frame.open = open;
+		for (const el of [stage, intro]) {
+			el.style.setProperty("--x", `${x}px`);
+			el.style.setProperty("--gap", `${gap}px`);
+			el.style.setProperty("--k", 1 - open);
+		}
+	}
+	const y = Math.max(0, Math.min(frame.lead - window.scrollY, H - gap - FRAME.minHeight));
+	return { open, x, y, w: Math.max(1, W - 2 * x), h: Math.max(1, H - gap - y) };
+}
+
 /* ------------------------------------------------------------------ renderer */
 let renderer;
 try {
@@ -90,13 +137,17 @@ try {
 if (renderer) init();
 
 function init() {
-	const DPR = Math.min(devicePixelRatio, 2);
-	renderer.setPixelRatio(DPR);
+	const OUT = Math.min(devicePixelRatio, QUALITY.output);
+	const SCENE = Math.min(OUT, QUALITY.scene);
+	const GRAIN = OUT / Math.min(devicePixelRatio, 2);     // keeps the brush the same size on screen at a lower resolution
+	renderer.setPixelRatio(OUT);
 	renderer.outputColorSpace = THREE.SRGBColorSpace;
 	renderer.toneMapping = THREE.NeutralToneMapping;
 	renderer.toneMappingExposure = 1.3;
 	renderer.shadowMap.enabled = true;
 	renderer.shadowMap.type = THREE.PCFShadowMap;        // filtered PCF at 2K: soft, stable edges (VSM blurred into blotchy bands)
+	renderer.shadowMap.autoUpdate = false;               // nothing in the scene moves: shadows are drawn once
+	canvas.addEventListener("webglcontextrestored", () => { renderer.shadowMap.needsUpdate = true; });
 
 	const scene = new THREE.Scene();
 	scene.background = new THREE.Color("#241018");
@@ -144,6 +195,7 @@ function init() {
 		});
 		scene.add(model);
 		model.updateMatrixWorld(true);
+		renderer.shadowMap.needsUpdate = true;
 
 		// the wall: painted brick plane at the desk's back edge
 		const bulbPos = model.getObjectByName("Lamp_Bulb").getWorldPosition(new THREE.Vector3());
@@ -193,22 +245,22 @@ function init() {
 	/* ---------------- layout + scroll */
 	let W = 1, H = 1;
 	function resize() {
+		measureFrame();
 		W = stage.clientWidth; H = stage.clientHeight;
 		renderer.setSize(W, H, false);
-		post.setSize(W * DPR, H * DPR);
+		post.setSize(canvas.width, canvas.height, W * SCENE, H * SCENE);
 		dive?.resize();
-		camera.aspect = W / H;
-		camera.updateProjectionMatrix();
 		draw();
 	}
 	function progress() {
 		if (reducedMotion.matches) return 0;
-		const distance = Math.max(1, journey.offsetHeight - stage.clientHeight);
-		return clamp(-journey.getBoundingClientRect().top / distance);
+		const distance = Math.max(1, journey.offsetHeight - H - frame.lead);       // the journey starts once the frame is open
+		return clamp((-journey.getBoundingClientRect().top - frame.lead) / distance);
 	}
 	const dir = (yaw, elev) => new THREE.Vector3(Math.sin(yaw) * Math.cos(elev), Math.sin(elev), Math.cos(yaw) * Math.cos(elev));
 
 	function draw() {
+		const view = openFrame(W, H);
 		if (!state.ready) return;
 		const p = progress();
 		const diving = Boolean(dive?.active);
@@ -219,33 +271,38 @@ function init() {
 		const dolly = path.dolly(at);
 		const transition = diving ? along(at, path.transition) : 0;
 
+		camera.aspect = view.w / view.h;
 		const vfov = camera.fov * RAD, hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
 		const width = W < 700 ? POSE.startWidthMobile : POSE.startWidth;
-		const d0 = width / 2 / Math.tan(hfov / 2);
+		const d0 = Math.max(width / 2 / Math.tan(hfov / 2), POSE.startHeight / 2 / Math.tan(vfov / 2));
 		const fillDistance = Math.min(state.screenW / 2 / Math.tan(hfov / 2), state.screenH / 2 / Math.tan(vfov / 2)) * POSE.fillOverscan;
 		const d1 = diving ? Math.max(fillDistance, state.screenW * POSE.diveMinScreenShare / 2 / Math.tan(hfov / 2)) : fillDistance;
 		const target = new THREE.Vector3(...POSE.startTarget).lerp(state.screenCentre, aim);
 		const look = dir(POSE.startYaw * (1 - turn), POSE.startElev).lerp(state.normal, aim).normalize();
 		camera.position.copy(target).addScaledVector(look, d0 * Math.pow(d1 / d0, dolly));
 		camera.lookAt(target);
-		// portrait: slide the frame so the desk sits on the bottom edge (no empty band under it); gone by the dive
-		const shift = (W < 700 ? POSE.mobileDrop : 0) * (1 - aim);
-		camera.setViewOffset(W, H, 0, -shift * H, W, H);
+		// portrait: keep the desk clear of the frame's bottom edge, then let it settle lower on the full screen; gone by the dive
+		const [framed, full] = POSE.mobileDrop;
+		const shift = W < 700 ? (framed + (full - framed) * view.open) * (1 - aim) : 0;
+		camera.setViewOffset(view.w, view.h, -view.x, -view.y - shift * view.h, W, H);
+		post.uniforms.uFrame.value.set(view.x / W, 1 - (view.y + view.h) / H, view.w / W, view.h / H);
 		camera.updateProjectionMatrix();
 
 		const labels = 1 - smoothRange(at, ...path.labels);
 		stage.style.setProperty("--scene-labels", labels);
-		stage.style.setProperty("--copy-rise", `${(labels - 1) * 18}px`);
 		stage.style.setProperty("--screen-opacity", diving ? 0 : smoothRange(p, 0.88, 0.98));
 		stage.toggleAttribute("data-copy-hidden", labels === 0 && !stage.contains(document.activeElement));
 
 		// once the camera has landed the dive reuses its last copy of the frame, so the 3D scene can rest
-		const frameKey = `${W}x${H}:${turn.toFixed(4)}:${aim.toFixed(4)}:${dolly.toFixed(4)}`;
+		const frameKey = `${W}x${H}:${view.y.toFixed(1)}:${view.w.toFixed(1)}x${view.h.toFixed(1)}:${turn.toFixed(4)}:${aim.toFixed(4)}:${dolly.toFixed(4)}`;
 		if (!diving || transition < 0.5 || dive.needsFrame(frameKey)) {
-			post.uniforms.uSpread.value = POSE.paint * (1 - Math.pow(dolly, 0.6));
+			post.uniforms.uSpread.value = POSE.paint * GRAIN * (1 - Math.pow(dolly, 0.6));
 			const retro = 1 - smoothRange(dolly, 0.35, 0.8);
 			post.uniforms.uRetro.value = retro;
-			post.uniforms.uPix.value = retro > 0.5 ? Math.max(1, Math.round(POSE.pixel * DPR)) : 1;
+			post.uniforms.uPix.value = retro > 0.5 ? Math.max(1, Math.round(POSE.pixel * OUT)) : 1;
+			// a canvas smaller than the screen is scaled up hard-edged while it is pixel art, smoothly once it is not
+			const scaling = retro > 0.5 ? "pixelated" : "auto";
+			if (canvas.style.imageRendering !== scaling) canvas.style.imageRendering = scaling;
 			// keep the terminal glass crisp: its on-screen bounds (uv space) skip the pixel grid
 			const b = state.screenBox, r = post.uniforms.uSharp.value.set(1, 1, 0, 0), v = new THREE.Vector3();
 			for (let i = 0; i < 8; i++) {
@@ -254,25 +311,27 @@ function init() {
 				r.set(Math.min(r.x, u), Math.min(r.y, w), Math.max(r.z, u), Math.max(r.w, w));
 			}
 			if (DEBUG_NOPOST) renderer.render(scene, camera);
-			else {
-				renderer.setRenderTarget(post.target);
-				renderer.render(scene, camera);
-				renderer.setRenderTarget(null);
-				renderer.render(post.scene, post.camera);
-			}
+			else post.render(renderer, scene, camera);
 			if (diving && transition > 0) dive.capture(frameKey);      // same task as the render, so the pixels are still there
 		}
 		dive?.draw(transition, post.uniforms.uTime.value);
 	}
 
-	let visible = true, last = 0, lastScreen = 0;
+	let visible = true, drawnAt = -Infinity, drawnScroll = -1;
 	new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
 	function loop(t) {
 		requestAnimationFrame(loop);
 		if (!visible || !state.ready) return;
-		last = t;
-		post.uniforms.uTime.value = t / 1000;
-		if (t - lastScreen > 50 && !reducedMotion.matches) { screen.tick(t / 1000); lastScreen = t; }
+		// redraw on every scrolled frame, otherwise only as often as something on the desk changes
+		const idle = t - drawnAt >= QUALITY.idleMs;
+		if (!idle && window.scrollY === drawnScroll) return;
+		if (idle) {
+			drawnAt = t;
+			post.uniforms.uTime.value = t / 1000;
+			if (!reducedMotion.matches) screen.tick(t / 1000);
+
+		}
+		drawnScroll = window.scrollY;
 		draw();
 	}
 	requestAnimationFrame(loop);
@@ -280,6 +339,8 @@ function init() {
 	document.documentElement.classList.toggle("scroll-ready", !reducedMotion.matches);
 	reducedMotion.addEventListener("change", () => { document.documentElement.classList.toggle("scroll-ready", !reducedMotion.matches); resize(); });
 	window.addEventListener("resize", resize);
+	// the intro can grow (fonts, the apply reply), which moves where the frame starts
+	new ResizeObserver(() => { measureFrame(); draw(); }).observe(intro);
 	resize();
 }
 
@@ -607,37 +668,33 @@ function makeWall(z, brush) {
 
 /* ------------------------------------------------------------------ post: Kuwahara paint filter + paper grain */
 function makePost() {
-	const target = new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType, samples: 4 });
+	const target = new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType, samples: QUALITY.samples });
+	// one texel per retro block: the paint filter's result, which every screen pixel in the block then shares
+	const blocks = new THREE.WebGLRenderTarget(2, 2, {
+		type: THREE.HalfFloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false,
+	});
 	const uniforms = {
 		tScene: { value: target.texture },
+		tBlocks: { value: blocks.texture },
+		uBlocks: { value: new THREE.Vector2(2, 2) },
 		uRes: { value: new THREE.Vector2(2, 2) },
 		uSpread: { value: 3 },
+		uFrame: { value: new THREE.Vector4(0, 0, 1, 1) },   // uv rect of the visible window (see openFrame)
 		uTime: { value: 0 },
-		uPix: { value: 1 },        // retro pixel block, in device px (1 = off)
-		uRetro: { value: 1 },
-		uSharp: { value: new THREE.Vector4(1, 1, 0, 0) },   // uv rect of the terminal glass, rendered without the retro grid      // strength of the warm grade / haze / dither (fades out on the dive)
+		uPix: { value: 1 },        // retro pixel block, in canvas px (1 = off)
+		uRetro: { value: 1 },      // strength of the warm grade / haze / dither (fades out on the dive)
+		uSharp: { value: new THREE.Vector4(1, 1, 0, 0) },   // uv rect of the terminal glass, rendered without the retro grid
 	};
-	const mat = new THREE.ShaderMaterial({
+	const vertexShader = "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }";
+	const kuwahara = new THREE.ShaderMaterial({
 		uniforms,
-		vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+		vertexShader,
 		fragmentShader: `
-			varying vec2 vUv;
-			uniform sampler2D tScene; uniform vec2 uRes; uniform float uSpread; uniform float uTime;
-			float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
-			float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
-				return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
-			uniform float uPix; uniform float uRetro; uniform vec4 uSharp;
-			float bayer2(vec2 a){ a = floor(a); return fract(dot(a, vec2(0.5, a.y * 0.75))); }
-			float bayer4(vec2 a){ return bayer2(0.5 * a) * 0.25 + bayer2(a); }
+			uniform sampler2D tScene; uniform vec2 uRes; uniform float uSpread; uniform float uPix; uniform float uRetro;
 			void main(){
-				// retro pixel grid: sample once per block (block centre) so the frame reads low-res but stays crisp
-				vec2 inR = step(uSharp.xy, vUv) * step(vUv, uSharp.zw);
-				float sharp = inR.x * inR.y;
-				float pix = mix(uPix, 1.0, sharp);
-				vec2 cell = floor(vUv * uRes / pix);
-				vec2 uv = mix((cell + 0.5) * pix / uRes, vUv, sharp);
+				vec2 uv = (floor(gl_FragCoord.xy) + 0.5) * uPix / uRes;      // the centre of this block
 				// smoothed 4-sector Kuwahara: flattens detail into brush-like patches, keeps edges
-				vec2 px = uSpread * (1.0 - 0.8 * sharp) / uRes / 3.0;
+				vec2 px = uSpread / uRes / 3.0;
 				vec3 m0 = vec3(0.0), m1 = vec3(0.0), m2 = vec3(0.0), m3 = vec3(0.0);
 				vec3 s0 = vec3(0.0), s1 = vec3(0.0), s2 = vec3(0.0), s3 = vec3(0.0);
 				for (int j = 0; j <= 3; j++) for (int i = 0; i <= 3; i++) {
@@ -656,12 +713,33 @@ function makePost() {
 				vec3 col = (m0 * w0 + m1 * w1 + m2 * w2 + m3 * w3) / (w0 + w1 + w2 + w3);
 				vec3 c0 = texture2D(tScene, uv).rgb;
 				col += (c0 - (m0 + m1 + m2 + m3) * 0.25) * 0.2 * (1.0 - uRetro * 0.6);   // gentle sharpen (less in retro mode)
+				gl_FragColor = vec4(col, 1.0);
+			}`,
+		depthTest: false, depthWrite: false,
+	});
+	const mat = new THREE.ShaderMaterial({
+		uniforms,
+		vertexShader,
+		fragmentShader: `
+			varying vec2 vUv;
+			uniform sampler2D tScene; uniform sampler2D tBlocks; uniform vec2 uBlocks; uniform vec2 uRes; uniform float uTime; uniform vec4 uFrame;
+			float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+			float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+				return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+			uniform float uPix; uniform float uRetro; uniform vec4 uSharp;
+			float bayer2(vec2 a){ a = floor(a); return fract(dot(a, vec2(0.5, a.y * 0.75))); }
+			float bayer4(vec2 a){ return bayer2(0.5 * a) * 0.25 + bayer2(a); }
+			void main(){
+				// retro pixel grid: sample once per block (block centre) so the frame reads low-res but stays crisp
+				vec2 inR = step(uSharp.xy, vUv) * step(vUv, uSharp.zw);
+				float sharp = inR.x * inR.y;
+				float pix = mix(uPix, 1.0, sharp);
+				vec2 cell = floor(vUv * uRes / pix);
+				// pixel art takes the painted block; the crisp glass, and the whole picture once the grid is off, read the scene
+				vec3 col = (uPix > 1.5 && sharp < 0.5) ? texture2D(tBlocks, (cell + 0.5) / uBlocks).rgb : texture2D(tScene, vUv).rgb;
 
-				float asp = uRes.x / uRes.y;
-
-				// warm haze: lift the blacks into maroon, pull everything towards the painting's orange
-				// (the lifts thin out towards the top of the frame, where the room is meant to fall into shadow)
-				float air = 1.0 - 0.85 * smoothstep(0.52, 0.94, vUv.y);
+				vec2 inFrame = (vUv - uFrame.xy) / uFrame.zw;
+				float air = 1.0 - 0.85 * smoothstep(0.52, 0.94, inFrame.y);
 				float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
 				// split-tone (matches the Figma colour study): shadows lean plum/maroon, lit areas golden-orange
 				vec3 tone = mix(vec3(0.97, 0.98, 1.18), vec3(1.08, 0.99, 0.6), smoothstep(0.012, 0.12, lum));
@@ -678,7 +756,7 @@ function makePost() {
 				float tooth = noise(p / 2.2) * 0.6 + noise(p / 7.0) * 0.4;
 				col *= 0.985 + 0.03 * tooth;
 				col += (hash(cell + fract(uTime)) - 0.5) * 0.012;
-				float vig = smoothstep(1.15, 0.35, length((vUv - 0.5) * vec2(1.25, 1.0)));
+				float vig = smoothstep(1.15, 0.35, length((inFrame - 0.5) * vec2(1.25, 1.0)));
 				float vk = mix(0.66, 1.0, vig);
 				col = col * vk + vec3(0.011, 0.0075, 0.009) * (1.0 - vk) * uRetro;   // edges fall off into deep plum, not black
 				gl_FragColor = vec4(col, 1.0);
@@ -694,11 +772,29 @@ function makePost() {
 			}`,
 		depthTest: false, depthWrite: false,
 	});
-	const scene = new THREE.Scene();
-	scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
+	const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat);
+	const flat = new THREE.Scene();
+	flat.add(quad);
+	const ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 	return {
-		target, uniforms, scene, camera: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1),
-		setSize(w, h) { target.setSize(Math.round(w), Math.round(h)); uniforms.uRes.value.set(Math.round(w), Math.round(h)); },
+		uniforms,
+		/** Canvas size and 3D pass size, in pixels. */
+		setSize(w, h, sceneW, sceneH) { uniforms.uRes.value.set(w, h); target.setSize(Math.round(sceneW), Math.round(sceneH)); },
+		render(renderer, scene, camera) {
+			renderer.setRenderTarget(target);
+			renderer.render(scene, camera);
+			const pix = uniforms.uPix.value;
+			if (pix > 1.5) {
+				const w = Math.ceil(uniforms.uRes.value.x / pix), h = Math.ceil(uniforms.uRes.value.y / pix);
+				if (blocks.width !== w || blocks.height !== h) { blocks.setSize(w, h); uniforms.uBlocks.value.set(w, h); }
+				quad.material = kuwahara;
+				renderer.setRenderTarget(blocks);
+				renderer.render(flat, ortho);
+				quad.material = mat;
+			}
+			renderer.setRenderTarget(null);
+			renderer.render(flat, ortho);
+		},
 	};
 }
 

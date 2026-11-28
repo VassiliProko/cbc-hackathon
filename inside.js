@@ -425,31 +425,6 @@ function paintCarts() {
 const team = document.getElementById("team");
 function paintTeam() { paintLaptop(team.querySelector(".chassis"), team); }
 
-/* ------------------------------------------------------------------ footer display */
-const LETTERS = { C: "01110 10001 10000 10000 10000 10001 01110", B: "11110 10001 10001 11110 10001 10001 11110" };
-function paintLed() {
-	const canvas = document.querySelector(".led");
-	const cols = 21, rows = 11, dot = 12;
-	canvas.width = cols * dot;
-	canvas.height = rows * dot;
-	const g = canvas.getContext("2d");
-	g.fillStyle = "#120806";
-	g.fillRect(0, 0, canvas.width, canvas.height);
-	const lit = new Set();
-	[..."CBC"].forEach((letter, n) => LETTERS[letter].split(" ").forEach((row, y) => [...row].forEach((bit, x) => {
-		if (bit === "1") lit.add(`${2 + n * 6 + x},${2 + y}`);
-	})));
-	for (let y = 0; y < rows; y++) {
-		for (let x = 0; x < cols; x++) {
-			const on = lit.has(`${x},${y}`);
-			g.shadowColor = "#ff8a1f";
-			g.shadowBlur = on ? 12 : 0;
-			g.fillStyle = on ? "#ffb23e" : "#35180c";
-			g.fillRect(x * dot + 2, y * dot + 2, dot - 4, dot - 4);
-		}
-	}
-}
-
 /* ------------------------------------------------------------------ run */
 function layoutAll() { layoutBoard(); layoutMachine(); paintCarts(); paintTeam(); }
 new ResizeObserver(layoutBoard).observe(about);
@@ -459,7 +434,6 @@ new ResizeObserver(paintTeam).observe(team);
 const stickWatcher = new ResizeObserver(paintCarts);
 for (const cart of carts) stickWatcher.observe(cart.querySelector(".stick"));
 layoutAll();
-paintLed();
 document.fonts.load('11px "Departure Mono"').then(layoutAll);
 document.fonts.ready.then(layoutAll);
 
@@ -490,11 +464,4 @@ reducedMotion.addEventListener("change", () => {
 	paintTrophy(0);
 	paintBoard(0);
 	paintMachine(0);
-});
-
-// Hero: the ↵ on the apply command also works from the keyboard while nothing else has focus.
-const apply = document.querySelector(".apply");
-window.addEventListener("keydown", (e) => {
-	if (e.key !== "Enter" || e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-	if (document.activeElement === document.body && window.scrollY < 40) apply.open = true;
 });

@@ -23,6 +23,7 @@
 	--amber: #ffb65e;
 	--ink: #2d1a15;
 	--header-height: 4.5rem;
+	--gutter: clamp(20px, 4vw, 48px);
 	--display: "Instrument Serif", "Baskerville", Georgia, serif;
 	--mono: "DM Mono", "Courier New", monospace;
 	--hero-sans: "Switzer", "Helvetica Neue", Arial, sans-serif;
@@ -35,34 +36,48 @@ a { color: inherit; text-underline-offset: .24em; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 .skip-link { position: fixed; top: .6rem; left: .6rem; z-index: 5; padding: .8rem; background: var(--screen); transform: translateY(-150%); }
 .skip-link:focus { transform: none; }
-.site-header { position: absolute; inset: 0 0 auto; z-index: 2; color: var(--cream); background: transparent; font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; text-shadow: 0 1px 12px #210c0980; }
-.nav-inner {
-	width: min(100% - 2 * clamp(20px, 4vw, 48px), 1200px);
-	min-height: var(--header-height);
-	margin: auto;
-	padding-block: .65rem;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 1rem;
-}
-.wordmark { display: inline-flex; align-items: baseline; gap: .45em; font-size: 1.25rem; font-weight: 800; font-stretch: 90%; line-height: 1; letter-spacing: -.02em; white-space: nowrap; text-decoration: none; }
-.wordmark-school { margin-left: .45em; color: #e4c9ab; font-size: .875rem; font-weight: 500; font-stretch: 100%; letter-spacing: 0; }
+/* Top of the page: the club website's white header, headline and black button (claudebuildersmcgill.ca). */
+.site-header, .intro { color: #262626; background: #fff; font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
+/* both sit above the pinned scene and scroll off it */
+.site-header, .intro { position: relative; z-index: 3; }
+.site-header { border-bottom: 1px solid #e4e4e4; }
+.nav-inner, .container { width: min(100% - 2 * var(--gutter), 1200px); margin-inline: auto; }
+.nav-inner { min-height: var(--header-height); padding-block: .65rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.wordmark { display: inline-flex; align-items: baseline; gap: .45em; color: #000; font-size: 1.25rem; font-weight: 800; font-stretch: 90%; line-height: 1; letter-spacing: -.02em; white-space: nowrap; text-decoration: none; }
+.wordmark-school { margin-left: .45em; color: #5c5c5c; font-size: .875rem; font-weight: 500; font-stretch: 100%; letter-spacing: 0; }
 nav { display: flex; align-items: center; gap: clamp(.8rem, 2.6vw, 2rem); font-size: 1.0625rem; font-weight: 500; line-height: 1.6; }
 nav a { padding-block: .5rem; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 2px) / 0 2px no-repeat; transition: background-size .24s; }
 nav a:hover, nav [aria-current] { background-size: 100% 2px; }
+.site-header nav a:not(.btn):is(:hover, [aria-current]) { color: #000; }
 
-.journey { position: relative; }
-.scroll-ready .journey { height: 188svh; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; color: #fff; background: #000; border: 1.5px solid #000; border-radius: 6px; font-size: 1rem; font-weight: 600; line-height: 1; letter-spacing: -.005em; text-decoration: none; cursor: pointer; transition: background-color .24s, border-color .24s, transform .12s; }
+.btn:hover { background: #2338e5; border-color: #2338e5; transform: translateY(-2px); }
+.btn:active { transform: none; }
+.site-header .join { min-height: 40px; padding: 0 16px; font-size: .9375rem; font-weight: 500; }
+
+.intro { padding-block: clamp(2.25rem, 8svh, 6.5rem) clamp(1.5rem, 4svh, 3rem); }
+.intro h1 { margin: 0; color: #000; font-size: clamp(2.75rem, 1.6rem + 4.2vw, 5.25rem); font-weight: 800; font-stretch: 88%; line-height: .98; letter-spacing: -.02em; text-wrap: balance; }
+.lead { max-width: 60ch; margin: 1.5rem 0 0; font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem); line-height: 1.45; text-wrap: pretty; }
+.apply { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.75rem; }
+.apply summary { list-style: none; }
+.apply summary::-webkit-details-marker { display: none; }
+.apply-status { margin: 0; color: #5c5c5c; }
+
+/* The 3D scene. Still (no script, no WebGL, reduced motion) it is a framed picture under the intro. With scroll motion
+   it is a full screen pinned behind the intro, framed by white mattes that slide away as the visitor scrolls. */
+/* the 1px overlap stops the dark page showing through the seam under the intro */
+.journey { position: relative; margin-top: -1px; padding-bottom: 1rem; background: linear-gradient(#fff 0 100svh, var(--screen) 100svh); }
+.scroll-ready .journey { height: calc(188svh + var(--lead, 0px)); margin-top: calc(-1 * var(--lead, 0px)); padding-bottom: 0; }
 .stage {
 	position: relative;
-	height: 100svh;
-	min-height: 25rem;
+	height: clamp(22rem, 62svh, 44rem);
+	margin-inline: max(12px, calc((100% - min(100% - 2 * var(--gutter), 1200px)) / 2 - 24px));
+	border-radius: 10px;
 	overflow: hidden;
 	isolation: isolate;
 	background: #3a201a;
 }
-.scroll-ready .stage { position: sticky; top: 0; }
+.scroll-ready .stage { position: sticky; top: 0; height: 100svh; min-height: 25rem; margin-inline: 0; border-radius: 0; }
 .world, .screen-fill { position: absolute; inset: 0; pointer-events: none; }
 .world { transform-origin: center; transform: translate3d(var(--pan-x, 0px), var(--pan-y, 0px), 0) scale(var(--zoom, 1)); }
 .artwork-frame { position: absolute; inset: 0; container-type: size; }
@@ -88,44 +103,29 @@ nav a:hover, nav [aria-current] { background-size: 100% 2px; }
 	background: var(--screen);
 	opacity: var(--screen-opacity, 0);
 }
-.hero-copy {
-	position: relative;
-	width: min(100% - 2.5rem, 48rem);
-	margin: 0 auto;
-	padding-top: max(calc(var(--header-height) + 1rem), 10.5svh);
-	text-align: center;
-	opacity: var(--scene-labels, 1);
-	transform: translateY(var(--copy-rise, 0px));
-}
-.event-date { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .65rem; margin: 0 0 .85rem; font: 400 16.5px/1.4 var(--hero-mono); text-shadow: 0 1px 2px #1a0806, 0 0 10px #1a0806; }
-.event-date > span { width: .29rem; height: .29rem; background: var(--amber); }
-h1 { font: 400 clamp(3.1rem, min(8vw, 10svh), 7rem)/.86 var(--display); letter-spacing: -.035em; margin: 0; text-wrap: balance; }
-.hero-copy h1 { font-family: var(--hero-sans); font-weight: 400; font-size: clamp(2.75rem, min(6vw, 8svh), 5.5rem); line-height: .96; letter-spacing: -.045em; text-shadow: 0 2px 24px #23100d88; }
-/* Apply: a command line cut from the same glass as the terminal on the desk. Running it prints the reply inside. */
-.apply {
-	display: inline-block;
-	margin-top: 1.25rem;
-	text-align: left;
-	font: 400 16.5px/1.2 var(--hero-mono);
-	background: #150a06;
-	border: 2px solid #c58a62;
-	border-radius: .35rem;
-}
-.command { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 2.4rem; padding: .35rem .35rem .35rem .9rem; color: #ffd08a; transition: background-color .15s; }
-.command::-webkit-details-marker { display: none; }
-.command:hover { background: #2b170c; }
-.command:focus-visible { outline-color: var(--cream); outline-offset: 5px; }
-.command-line { white-space: pre; }
-.prompt { color: #f07a2c; }
-.command kbd { display: grid; place-items: center; width: 2.25rem; height: 1.9rem; font: inherit; color: #2a120a; background: #ffb65e; border-radius: .2rem; transition: background-color .15s; }
-.command:hover kbd { background: #ffd08a; }
-.command:active kbd { transform: translateY(1px); }
-/* the reply wraps inside the box, so running the command never changes its width */
-.apply-status { width: 0; min-width: 100%; margin: 0; padding: .55rem .9rem .65rem; border-top: 1px solid #5a3322; color: var(--cream); }
+/* the frame: --side is its inset when closed; --x, --gap and --k (1 closed, 0 open) follow the scroll (site-3d.js) */
+.matte { display: none; position: absolute; z-index: 2; background: #fff; pointer-events: none; will-change: transform; }
+.scroll-ready .matte { display: block; }
+.matte.left, .matte.right { top: 0; bottom: 0; width: var(--side, 0px); }
+.matte.left { left: 0; transform: translateX(calc(var(--x, 0px) - var(--side, 0px))); }
+.matte.right { right: 0; transform: translateX(calc(var(--side, 0px) - var(--x, 0px))); }
+.matte.bottom { left: 0; right: 0; bottom: 0; height: 16px; transform: translateY(calc(16px - var(--gap, 0px))); }
+/* rounded corners: the top pair hang from the intro, so they move with the page; the bottom pair stay with the frame */
+.matte.corner { width: 10px; height: 10px; background: radial-gradient(circle at var(--at), transparent 9.5px, #fff 10.5px); transform: translate(var(--tx), var(--ty, 0px)) scale(var(--k, 0)); transform-origin: var(--from); }
+.matte.corner.bl, .scroll-ready .intro::before { left: 0; --tx: var(--x, 0px); }
+.matte.corner.br, .scroll-ready .intro::after { right: 0; --tx: calc(-1 * var(--x, 0px)); }
+.matte.corner.bl { bottom: 0; --ty: calc(-1 * var(--gap, 0px)); --at: 100% 0; --from: 0 100%; }
+.matte.corner.br { bottom: 0; --ty: calc(-1 * var(--gap, 0px)); --at: 0 0; --from: 100% 100%; }
+.scroll-ready .intro::before, .scroll-ready .intro::after { content: ""; position: absolute; top: 100%; width: 10px; height: 10px; background: radial-gradient(circle at var(--at), transparent 9.5px, #fff 10.5px); transform: translateX(var(--tx)) scale(var(--k, 0)); transform-origin: var(--from); pointer-events: none; }
+.scroll-ready .intro::before { --at: 100% 100%; --from: 0 0; }
+.scroll-ready .intro::after { --at: 0 100%; --from: 100% 0; }
+
+/* sits in the bottom corner of the frame */
 .scroll-link {
 	position: absolute;
+	z-index: 2;
 	bottom: .85rem;
-	right: clamp(.9rem, 3.5vw, 3rem);
+	right: .85rem;
 	padding: .45rem .6rem;
 	color: #ffe0ab;
 	background: #2a1712e8;
@@ -134,35 +134,56 @@ h1 { font: 400 clamp(3.1rem, min(8vw, 10svh), 7rem)/.86 var(--display); letter-s
 	text-decoration: none;
 	opacity: var(--scene-labels, 1);
 }
-.stage[data-copy-hidden] :is(.hero-copy, .scroll-link) { visibility: hidden; }
+.scroll-ready .scroll-link { bottom: calc(var(--gap, 0px) + .85rem); right: calc(var(--x, 0px) + .85rem); }
+.stage[data-copy-hidden] .scroll-link { visibility: hidden; }
 
 .section-inner { max-width: 75rem; padding-inline: clamp(1.25rem, 5vw, 4rem); margin-inline: auto; }
 
+/* The club website's footer, matched to claudebuildersmcgill.ca. */
+.site-footer { padding: 4rem 0 1.5rem; color: #ffffffc7; background: #000; font: 400 1.0625rem/1.6 "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
+.site-footer :focus-visible { outline-color: #fff; }
+.footer-wordmark { display: block; margin: 0 0 4rem; color: #fff; font-size: clamp(2.75rem, 11.2vw, 10.5rem); font-weight: 800; font-stretch: 78%; line-height: .88; letter-spacing: -.035em; text-wrap: balance; text-decoration: none; }
+.footer-wordmark:hover { color: #ffc928; }
+.footer-grid { display: grid; gap: 3rem; }
+.footer-grid > * { min-width: 0; }
+.footer-brand p { max-width: 36ch; margin: 0; }
+.footer-grid nav { display: grid; align-content: start; gap: .75rem; font-size: inherit; line-height: inherit; }
+.footer-grid h3 { margin: 0 0 .5rem; color: #ffffff8f; font-size: .875rem; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
+.footer-grid a { color: #fff; font-weight: 500; text-decoration: none; overflow-wrap: anywhere; }
+.footer-grid nav a { display: inline-flex; justify-self: start; align-items: center; gap: .5rem; padding: 0; background: none; transition: none; }
+.footer-grid a:hover { color: #ffc928; text-decoration: underline; }
+.footer-icon { display: inline-grid; flex: 0 0 auto; place-items: center; width: 18px; height: 18px; color: #ffffff9e; transition: color .24s, transform .24s; }
+.footer-icon svg { width: 16px; height: 16px; }
+.footer-grid a:hover .footer-icon { color: inherit; transform: rotate(-8deg) scale(1.12); }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; margin-top: 4rem; padding-top: 1.5rem; color: #ffffff8f; font-size: .875rem; border-top: 1px solid #ffffff2e; }
+.footer-campus { display: inline-flex; align-items: center; gap: .5rem; }
+.clawd { flex: 0 0 auto; color: #d97757; }
+.clawd-eyes { transform-box: fill-box; transform-origin: 50% center; animation: blink 5.2s infinite; }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.12); } }
+@media (min-width: 720px) { .footer-grid { grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr)); } }
+
 @media (max-width: 700px) {
-	.club-link { display: none; }
-	.wordmark-school { display: none; }
+	.club-link, .wordmark-school, .site-header .join { display: none; }
 	.artwork-frame { inset: auto 0 0; height: 58%; }
 	.terminal { left: calc(50% - 35.25cqw); bottom: calc(50% - 39cqh - 3.375cqw); width: 70.5cqw; }
 	.stage { background: #381d18; }
-	.hero-copy { padding-top: calc(var(--header-height) + 1.75rem); }
-	.hero-copy h1 { font-size: clamp(2.25rem, 10vw, 4.25rem); }
-	.event-date { gap: .45rem; font-size: 11px; }
 }
 @media (max-width: 390px) {
 	.nav-inner { gap: .6rem; width: calc(100% - 1.5rem); }
 	.wordmark { font-size: .9rem; gap: .34rem; }
 	nav { gap: .65rem; font-size: .8rem; }
 }
-@media (max-height: 630px) and (min-width: 701px) {
-	.hero-copy { padding-top: calc(var(--header-height) + .9rem); }
-	.hero-copy h1 { font-size: min(7.5svh, 4.25rem); }
-	.event-date { margin-bottom: .5rem; }
-	.apply { margin-top: .9rem; }
+@media (max-height: 760px) and (min-width: 701px) {
+	.intro { padding-block: 1.75rem 1.5rem; }
+	.intro h1 { font-size: clamp(2.75rem, min(1.6rem + 4.2vw, 9svh), 5.25rem); }
+	.lead { margin-top: .9rem; }
+	.apply { margin-top: 1.1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-	.scroll-ready .journey { height: auto; }
+	.scroll-ready .journey { height: auto; margin-top: -1px; }
 	.scroll-ready .stage { position: relative; }
-	.command, .command kbd, nav a { transition: none; }
+	.btn, nav a, .footer-icon { transition: none; }
+	.clawd-eyes { animation: none; }
 }
 
 /* ---- 3D terminal (WebGL). The painted terminal stays as a fallback until the model loads. */

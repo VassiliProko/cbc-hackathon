@@ -15,6 +15,7 @@ const TUNING = {
 	diveTall: 6.5,           // how far the picture stretches vertically as we go into the screen
 	diveWide: 2.0,           // and how far it widens
 	diveRush: 2.5,           // extra stretch towards the top and bottom edges
+	maxDpr: 1.25,            // canvas pixels per CSS px: the effect is chunky, and its shader is costly
 	phoneMaxDpr: 1.5,
 };
 const SHOW_FROM = 0.06;      // below this the shader output equals the 3D frame, so the layer stays hidden
@@ -40,7 +41,7 @@ export function createDive({ stage, source, about }) {
 
 	const styles = document.createElement("link");
 	styles.rel = "stylesheet";
-	styles.href = new URL("dive.css", import.meta.url).href;
+	styles.href = new URL("dive.css?v=2", import.meta.url).href;
 	document.head.append(styles);
 	stage.querySelector(".screen-fill").after(canvas);
 
@@ -81,7 +82,7 @@ export function createDive({ stage, source, about }) {
 		disable() { enabled = false; apply(); },
 		resize() {
 			const dpr = source.width / Math.max(1, stage.clientWidth);
-			const scale = stage.clientWidth < 700 ? Math.min(1, TUNING.phoneMaxDpr / dpr) : 1;
+			const scale = Math.min(1, (stage.clientWidth < 700 ? TUNING.phoneMaxDpr : TUNING.maxDpr) / dpr);
 			canvas.width = Math.max(1, Math.round(source.width * scale));
 			canvas.height = Math.max(1, Math.round(source.height * scale));
 			capturedKey = "";

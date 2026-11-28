@@ -2,9 +2,9 @@
    WebGL 2 available and reduced motion off. Otherwise the page keeps its plain scroll. */
 .dive-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; visibility: hidden; }
 
-/* one screen of stage plus the scroll distance the camera move and transition play over
-   (--dive-length comes from PATH.dive in site-3d.js, whose stops are measured along it) */
-.dive .journey { height: calc(max(100svh, 25rem) + var(--dive-length, 225svh)); }
+/* one screen of stage, the scroll distance the camera move and transition play over (--dive-length comes from PATH.dive
+   in site-3d.js, whose stops are measured along it), and the stretch under the intro while the frame opens (--lead) */
+.dive .journey { height: calc(max(100svh, 25rem) + var(--dive-length, 225svh) + var(--lead, 0px)); }
 
 /* About overlaps the last screen of the journey, so the shader's final frame and the real text line up */
 .dive .about {
